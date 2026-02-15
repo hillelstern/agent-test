@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TempoGrid — Intentional Time Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="shell-header">
+      <div>
+        <p class="eyebrow">TempoGrid</p>
+        <h1>Design your day with intention</h1>
+      </div>
+      <p class="tagline">A focused planner blending task clarity with mindful focus sessions.</p>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel metrics" id="metrics"></section>
+
+      <section class="panel composer">
+        <h2>Capture a task</h2>
+        <form id="task-form">
+          <input name="title" placeholder="Draft architecture memo" required />
+          <textarea name="notes" placeholder="Details, outcomes, or links..."></textarea>
+          <div class="grid two">
+            <select name="projectId" id="project-select"></select>
+            <select name="priority">
+              <option value="high">High priority</option>
+              <option value="medium" selected>Medium priority</option>
+              <option value="low">Low priority</option>
+            </select>
+          </div>
+          <div class="grid two">
+            <input type="date" name="dueDate" required />
+            <input type="number" name="estimateMin" min="5" step="5" value="25" />
+          </div>
+          <button type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="panel agenda">
+        <h2>Today’s agenda</h2>
+        <ul id="agenda-list"></ul>
+      </section>
+
+      <section class="panel sessions">
+        <h2>Log focus session</h2>
+        <form id="session-form">
+          <select name="taskId" id="session-task"></select>
+          <div class="grid two">
+            <input type="number" name="durationMin" min="5" step="5" value="25" />
+            <select name="mood">
+              <option value="energized">Energized</option>
+              <option value="steady" selected>Steady</option>
+              <option value="drained">Drained</option>
+            </select>
+          </div>
+          <input type="text" name="note" placeholder="What helped your focus?" />
+          <button type="submit">Save session</button>
+        </form>
+      </section>
+
+      <section class="panel list">
+        <h2>Flow board</h2>
+        <div id="task-list"></div>
+      </section>
+    </main>
+
+    <template id="task-card-template">
+      <article class="task-card">
+        <header>
+          <span class="project-pill"></span>
+          <button class="toggle-status"></button>
+        </header>
+        <h3></h3>
+        <p class="notes"></p>
+        <footer>
+          <span class="due"></span>
+          <span class="estimate"></span>
+        </footer>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
